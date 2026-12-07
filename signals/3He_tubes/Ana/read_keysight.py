@@ -72,6 +72,14 @@ plt.rcParams.update({
         'lines.markersize': 6,
         'mathtext.fontset': 'cm',
     })
+
+def plot():
+    data = np.loadtxt('texlium_331_9.txt',skiprows=1)
+    time = data[:,0]
+    voltage = data[:,1]
+
+    plt.plot(time*1e9,voltage)
+    plt.show()
     
 if __name__ == '__main__':
 
@@ -87,7 +95,7 @@ if __name__ == '__main__':
              "02_12_pelletron/saida_fonte/texlium_331_9.h5"
              ]
     ch = "Channel 1"
-    channel_offset = [515.0,
+    channel_offset_ns = [515.0,
                       490.0,
                       1250.0,
                       373.0,
@@ -119,10 +127,11 @@ if __name__ == '__main__':
         print(f"raw range: {raw.min()} .. {raw.max()}")
 
         #CSV file
-        #np.savetxt("waveform.csv", np.column_stack((t, v)), delimiter=",", header="time_s,voltage_V", comments="", fmt="%.9e")
+        wv_fname = f"texlium_331_{j+1}.txt"
+        np.savetxt(wv_fname, np.column_stack((t, v)), delimiter=" ", header="time_s voltage_V", comments="", fmt="%.9e")
         
         #Plot: full record (decimated min/max envelope) + zoom
-        ax.plot(t*1e9+channel_offset[j], v, lw=0.5 , color=hex_colors_mix[j])
+        ax.plot(t*1e9+channel_offset_ns[j], v, lw=0.5 , color=hex_colors_mix[j])
         ax.set_title("Waveform")
         ax.set_xlabel("Time (ns)")
         ax.set_ylabel("Voltage (V)"); ax.grid(alpha=.3)
@@ -130,3 +139,4 @@ if __name__ == '__main__':
 
     plt.tight_layout()
     plt.show()
+    #plt.savefig("waveform_plot.png", dpi=130)
